@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guitar Rhythm Trainer</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/chords.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a class="brand" href="#">🎸 Guitar Rhythm Trainer</a>
+
+    <nav>
+        
+        <button class="nav-btn active" data-page="rhythm">
+            Rhythm Trainer
+        </button>
+        <button class="nav-btn" data-page="chords">
+            Chord Library
+        </button>
+        <button class="nav-btn" data-page="theory">
+            Chord Theory
+        </button>
+    </nav>
+</header>
+
+<main class="container">
+
+    <!-- RHYTHM TRAINER -->
+    <section id="page-rhythm" class="page active">
+
+        <div class="page-heading">
+            <h1>Rhythm Trainer</h1>
+            <p>ฝึกเล่นกีตาร์ให้ตรงจังหวะเมโทรนอม</p>
+        </div>
+
+        <div class="two-col">
+
+            <article class="panel">
+                <h2>Metronome</h2>
+
+                <div class="tempo">
+                    <button id="bpmDown">−</button>
+
+                    <div>
+                        <div id="bpmValue">80</div>
+                        <small>BPM</small>
+                    </div>
+
+                    <button id="bpmUp">+</button>
+                </div>
+
+                <input
+                    id="bpmSlider"
+                    type="range"
+                    min="40"
+                    max="220"
+                    value="80"
+                >
+
+                <label>Time Signature</label>
+                <select id="meter">
+                    <option>4/4</option>
+                    <option>3/4</option>
+                    <option>6/8</option>
+                    <option>2/4</option>
+                    <option>5/4</option>
+                    <option>7/8</option>
+                </select>
+
+                <label>Subdivision</label>
+                <select id="subdivision">
+                    <option value="1">Quarter Notes</option>
+                    <option value="2" selected>Eighth Notes</option>
+                    <option value="4">Sixteenth Notes</option>
+                </select>
+
+                <div id="beatTrack" class="beat-track"></div>
+
+                <div class="button-row">
+                    <button id="startBtn">START</button>
+                    <button id="stopBtn">STOP</button>
+                </div>
+
+                <p id="metronomeStatus">
+                    พร้อมเริ่มฝึก
+                </p>
+            </article>
+
+            <article class="panel">
+                <h2>Audio Input</h2>
+
+                <label>เลือกอุปกรณ์รับเสียง</label>
+                <select id="audioDevice">
+                    <option value="">Default Input</option>
+                </select>
+
+                <button id="micBtn">
+                    Enable Microphone
+                </button>
+
+                <button id="micOffBtn">
+                    Disconnect
+                </button>
+
+                <p id="micStatus">
+                    ยังไม่ได้เชื่อมต่อไมโครโฟน
+                </p>
+
+                <label>Detection Sensitivity</label>
+                <input
+                    id="threshold"
+                    type="range"
+                    min="5"
+                    max="80"
+                    value="18"
+                >
+
+                <output id="thresholdValue">0.018</output>
+
+                <div class="meter-wrap">
+                    <div id="inputMeter" class="meter-fill"></div>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <p>Accuracy</p>
+                <strong id="accuracy">—</strong>
+            </div>
+
+            <div class="stat-card">
+                <p>Average Error</p>
+                <strong id="avgError">—</strong>
+            </div>
+
+            <div class="stat-card">
+                <p>Detected Strums</p>
+                <strong id="strumCount">0</strong>
+            </div>
+
+        </div>
+
+        <article class="panel">
+            <h2>Live Feedback</h2>
+
+            <div id="feedback">
+                Start practicing!
+            </div>
+
+            <h3>Recent Results</h3>
+
+            <button id="clearHistory">Clear</button>
+
+            <div id="history"></div>
+        </article>
+
+    </section>
+
+    <!-- CHORD LIBRARY -->
+    <section id="page-chords" class="page">
+
+        <h1>Chord Library</h1>
+        <p>ค้นหาคอร์ดและดูรูปแบบการจับทั่วคอกีตาร์</p>
+
+        <article class="panel">
+            <label for="chordSearch">Search chord symbol</label>
+            <input id="chordSearch" type="search" placeholder="Enter a chord, e.g. C, Cm, C#m9, Bbmaj13" autocomplete="off">
+
+            <div class="chord-filter-grid">
+                <div><label for="chordRoot">Root Note</label><select id="chordRoot"></select></div>
+                <div><label for="chordQuality">Chord Type</label><select id="chordQuality"></select></div>
+                <div><label for="fretPosition">Fret Position</label><select id="fretPosition"></select></div>
+                <div><label for="chordTuning">Tuning</label><select id="chordTuning"></select></div>
+                <div><label for="chordSource">Source Website</label><select id="chordSource"></select></div>
+            </div>
+
+            <div class="chord-summary">
+                <h2 id="chordName">C</h2>
+
+                <p id="chordDescription">Major</p>
+
+                <p id="chordNotes">Loading sourced chord database...</p>
+
+
+            </div>
+
+        </article>
+
+        <h2>Chord Voicings</h2>
+
+        <p id="voicingCount"></p>
+
+        <div id="voicingGrid" class="voicing-grid"></div>
+
+    </section>
+
+    <!-- CHORD THEORY -->
+    <section id="page-theory" class="page">
+
+        <h1>Chord Theory</h1>
+
+        <article class="panel">
+            <h2>Chord Formulas</h2>
+
+            <div class="table-scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Formula</th>
+                            <th>Example</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="formulaTable"></tbody>
+                </table>
+            </div>
+        </article>
+
+    </section>
+
+</main>
+
+<script src="js/chord-theory.js"></script>
+<script src="js/chord-source.js"></script>
+<script src="js/chord-diagram.js"></script>
+<script src="js/chord-library.js"></script>
+<script src="js/rhythm.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

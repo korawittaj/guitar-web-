@@ -1,0 +1,41 @@
+.chord-summary {
+    background: #101811;
+    border: 1px solid #2d3b30;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.chord-summary h2 { font-size: clamp(26px, 5vw, 35px); color: #62df91; }
+.voicing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 15px; }
+.chord-filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 0 14px; }
+.voicing-card { min-width: 0; background: #171f19; border: 1px solid #2d3b30; border-radius: 12px; padding: 15px; }
+.diagram-wrap { width: 100%; max-width: 360px; margin-inline: auto; }
+.fretboard { display: block; width: 100%; height: auto; background: #101711; border-radius: 8px; overflow: visible; }
+.fret-line { stroke: #9aaa9d; stroke-width: 1.7; }
+.fret-line.nut-line { stroke: #d5e2d8; stroke-width: 4; }
+.string-line { stroke: #b8c8bb; stroke-width: 1.5; }
+.string-line:nth-of-type(2n) { stroke-width: 2; }
+.string-name, .fret-number, .position-label, .string-mark { fill: #dce9de; font: 600 12px sans-serif; }
+.fret-number { fill: #91a294; font-size: 11px; }
+.position-label { fill: #62df91; font-size: 11px; }
+.finger-dot { fill: #62df91; stroke: #c4ffd4; stroke-width: 1; }
+.finger-number { fill: #092012; font: 700 11px sans-serif; pointer-events: none; }
+.open-mark { fill: none; stroke: #dce9de; stroke-width: 2; }
+.muted-mark { fill: #ffb3a8; font-size: 16px; }
+.voicing-title { color: #eaf5ec; font-size: 16px; margin: 0 0 8px; }
+.string-positions { display: flex; justify-content: space-between; gap: 8px; padding: 7px 4px 0; color: #9aa99d; font-size: 11px; }
+.string-positions strong { color: #dce9de; text-align: right; }
+.voicing-meta { font-size: 12px; line-height: 1.65; color: #9aa99d; margin-top: 8px; overflow-wrap: anywhere; }
+.voicing-meta p { margin: 2px 0; }
+.voicing-meta strong { color: #dce9de; }
+.play-chord { margin-top: 12px; width: 100%; background: #294333; color: #bfffd2; }
+.voicing-actions { margin-top: 12px; }
+.source-details { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 12px; margin-top: 10px; color: #9aa99d; font-size: 11px; }
+.source-details p { margin: 0; }
+.source-link { display: inline-block; border: 1px solid #477354; border-radius: 7px; padding: 6px 10px; color: #bfffd2; text-decoration: none; font-weight: 600; }
+.source-link:hover { background: #294333; }
+.load-more-voicings { grid-column: 1 / -1; width: 100%; }
+.chord-summary { margin-top: 16px; }
+.chord-summary p { margin-top: 4px; }
+@media (max-width: 700px) { .voicing-grid { grid-template-columns: 1fr; } }
